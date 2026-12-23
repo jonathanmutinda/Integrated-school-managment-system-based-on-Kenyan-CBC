@@ -1,0 +1,72 @@
+diff --git a/database/migrations/2026_11_25_102854_remove_email_and_phone_from_authors_table.php b/database/migrations/2026_11_25_102854_remove_email_and_phone_from_authors_table.php
+index 8bd7903..4c061c5 100644
+--- a/database/migrations/2026_11_25_102854_remove_email_and_phone_from_authors_table.php
++++ b/database/migrations/2026_11_25_102854_remove_email_and_phone_from_authors_table.php
+@@ -1,3 +1,4 @@
++
+ <?php
+ 
+ use Illuminate\Database\Migrations\Migration;
+@@ -9,15 +10,26 @@
+     public function up(): void
+     {
+         Schema::table('authors', function (Blueprint $table) {
+-            $table->dropColumn(['email', 'phone']);
++            if (Schema::hasColumn('authors', 'email')) {
++                $table->dropColumn('email');
++            }
++
++            if (Schema::hasColumn('authors', 'phone')) {
++                $table->dropColumn('phone');
++            }
+         });
+     }
+ 
+     public function down(): void
+     {
+         Schema::table('authors', function (Blueprint $table) {
+-            $table->string('email')->nullable();
+-            $table->string('phone', 30)->nullable();
++            if (!Schema::hasColumn('authors', 'email')) {
++                $table->string('email')->nullable();
++            }
++
++            if (!Schema::hasColumn('authors', 'phone')) {
++                $table->string('phone', 30)->nullable();
++            }
+         });
+     }
+ };
+diff --git a/public/css/reception.css b/public/css/reception.css
+index 46ea130..d258fbe 100644
+--- a/public/css/reception.css
++++ b/public/css/reception.css
+@@ -1,8 +1,8 @@
+ /* Reception dashboard theme — layered over Bootstrap 5 + AdminLTE 4.
+    Save as: public/css/reception.css */
+ :root {
+-    --rc-navy: #102a43;
+-    --rc-blue: #2768d8;
++    --rc-navy: #5f3598;
++    --rc-blue: #333066;
+     --rc-border: #e4e9ef;
+     --rc-muted: #66768a;
+ }
+@@ -14,7 +14,7 @@ .reception .btn-outline-secondary { font-weight: 700; font-size: .8rem; }
+ .reception-sidebar { --lte-sidebar-width: 266px; background: var(--rc-navy) !important; display: flex; flex-direction: column; }
+ .reception-sidebar .sidebar-brand { height: 80px; border-bottom: 1px solid rgba(255,255,255,.09); }
+ .reception-sidebar .brand-link { display: flex; align-items: center; gap: 12px; padding: 0 22px; height: 100%; color: #fff; text-decoration: none; }
+-.brand-mark { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: #2e70de; font-size: 1.2rem; }
++.brand-mark { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: #712271; font-size: 1.2rem; }
+ .brand-text strong { display: block; font: 800 18px/1 'Manrope', sans-serif; letter-spacing: -.3px; }
+ .brand-text small { display: block; margin-top: 5px; color: #8fa8bf; font-size: 9px; letter-spacing: 2.2px; font-weight: 700; }
+ .reception-sidebar .sidebar-wrapper { flex: 1; min-height: 0; }
+@@ -22,7 +22,7 @@ .reception-sidebar .nav-header { padding: 18px 20px 6px; color: #7893a9; font-si
+ .reception-sidebar .sidebar-menu > .nav-item { margin: 0 12px; }
+ .reception-sidebar .sidebar-menu .nav-link { color: #b8c8d6; border-radius: 8px; padding: .55rem .75rem; font-size: 13.5px; }
+ .reception-sidebar .sidebar-menu .nav-link:hover { color: #fff; background: rgba(255,255,255,.06); }
+-.reception-sidebar .sidebar-menu .nav-link.active { color: #fff; background: #2363c4; box-shadow: 0 5px 14px rgba(0,0,0,.12); }
++.reception-sidebar .sidebar-menu .nav-link.active { color: #fff; background: #56267f; box-shadow: 0 5px 14px rgba(0,0,0,.12); }
+ .sidebar-user { display: flex; align-items: center; gap: 10px; padding: 14px 18px; border-top: 1px solid rgba(255,255,255,.09); color: #fff; }
+ 
+ /* ---- Header ---- */

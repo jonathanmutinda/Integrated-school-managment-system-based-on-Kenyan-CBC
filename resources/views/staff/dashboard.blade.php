@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 @extends('layouts.adminlte')
 
 @section('title', 'Staff Dashboard')
@@ -35,3 +36,19 @@
 </div>
 
 @endsection
+=======
+<x-app-layout>
+<div class="p-6">
+
+    <h1 class="text-2xl font-bold">
+        Staff Dashboard
+    </h1>
+
+    <p>
+        Welcome, {{ auth()->user()->name }}
+    </p>
+
+</div>
+
+</x-app-layout>
+>>>>>>> origin/main

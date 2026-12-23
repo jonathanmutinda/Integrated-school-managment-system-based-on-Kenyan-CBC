@@ -8,6 +8,7 @@ use Symfony\Component\HttpFoundation\Response;
 
 class RoleMiddleware
 {
+<<<<<<< HEAD
     public function handle(
         Request $request,
         Closure $next,
@@ -31,3 +32,25 @@ class RoleMiddleware
         return $next($request);
     }
 }
+=======
+    /**
+     * Handle an incoming request.
+     *
+     * @param  Closure(Request): (Response)  $next
+     */
+    public function handle(Request $request, Closure $next): Response
+    {
+       $user = $request->user();
+
+        if (!$user) {
+        return redirect()->route('login');
+          }
+
+         if (!$user->hasAnyRole($roles)) {
+        abort(403, 'You are not authorized to access this page.');
+           }
+
+           return $next($request)
+    }
+}
+>>>>>>> origin/main

@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+<<<<<<< HEAD
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
@@ -47,3 +48,10 @@ class Teacher extends Model
         )->withTimestamps();
     }
 }
+=======
+
+class Teacher extends Model
+{
+    //
+}
+>>>>>>> origin/main

@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+<<<<<<< HEAD
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
@@ -58,4 +59,10 @@ public function getFullNameAttribute(): string
         $this->last_name
     );
 }
+=======
+
+class Student extends Model
+{
+    //
+>>>>>>> origin/main
 }

@@ -1,4 +1,5 @@
 <?php
+<<<<<<< HEAD
 namespace Database\Seeders;
 use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
@@ -10,11 +11,23 @@ class DatabaseSeeder extends Seeder
 {
     use WithoutModelEvents;
 
+=======
+
+namespace Database\Seeders;
+
+use App\Models\User;
+use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Hash;
+
+class DatabaseSeeder extends Seeder
+{
+>>>>>>> origin/main
     /**
      * Seed the application's database.
      */
     public function run(): void
     {
+<<<<<<< HEAD
         // User::factory(10)->create();
 
          $this->call([
@@ -31,3 +44,16 @@ class DatabaseSeeder extends Seeder
         ]);
     }
 }
+=======
+        // Create roles and permissions
+        $this->call(RolePermissionSeeder::class);
+         $this->call([
+                  RolePermissionSeeder::class,
+                   SuperAdminSeeder::class,
+                     ]);
+
+        // Create the test user
+       
+    }
+}
+>>>>>>> origin/main

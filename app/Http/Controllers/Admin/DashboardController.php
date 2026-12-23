@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+<<<<<<< HEAD
 use App\Support\AdminUi;
 use App\Support\DashboardDemo;
 use Illuminate\Database\Eloquent\Builder;
@@ -216,5 +217,13 @@ class DashboardController extends Controller
             'address'  => AdminUi::pick($school, ['address', 'location']) ?? ($fallback['address'] ?? null),
             'period'   => now()->year.($this->demo ? ' • Term 3' : ''),
         ];
+=======
+use Illuminate\Http\Request;
+
+class DashboardController extends Controller
+{
+    public function index(){
+        return view('admin.dashboard');
+>>>>>>> origin/main
     }
 }
